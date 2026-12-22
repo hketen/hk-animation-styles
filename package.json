@@ -9,6 +9,7 @@
     "list": "node scripts/render.mjs --list",
     "render": "node scripts/render.mjs",
     "new": "node scripts/new-project.mjs",
+    "stylebook": "node scripts/stylebook.mjs",
     "check": "tsc --noEmit"
   },
   "dependencies": {

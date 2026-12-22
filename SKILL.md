@@ -1,6 +1,6 @@
 ---
 name: hk-animation-styles
-description: Catalog of 39+ animation styles drawn in code with Remotion (whiteboard, chalkboard, watercolour, ukiyo-e, pixel art, papercut…). Use to pick, preview, retell or port a code-animation style.
+description: Catalog of animation styles drawn in code. 39 Remotion styles (whiteboard, chalkboard, watercolour, ukiyo-e, pixel art, papercut…) and 630 C++ 3D looks rendered as clips. Use to pick, preview, retell or port a style.
 ---
 
 # Animation styles
@@ -33,7 +33,7 @@ This is the main job when no host project is involved. Do it end to end without 
 **Restyle follow-up ("now make it pixel art", "try watercolour", "same in woodcut"):** stay in the same `animation-films/` folder, keep the same idea, beat table and shapes file, and build a new `src/films/<idea>-<new-style>.tsx` from the new style's component. Register it alongside the earlier version (never overwrite it), check the frames, render the final and give the new path. If the user names a style loosely ("8-bit", "old movie", "chalk"), map it with section 1. The 3D-look styles (57, 58, 59, 62, 80) build objects as 3D meshes, so swapping in new objects takes more work there: turn the shapes into simple lathe or box meshes with the helpers in `src/styles/3d/mesh.ts`.
 
 ## 1. Pick a style
-Ask the user which style they want if they haven't said. If they're unsure, show `npm run list` grouped by family and the gallery in `README.md` (each style has a moving preview in `media/thumbs/` and a 720×900 MP4 in `media/videos/`). Match loosely: "Japanese print" → 33 Ukiyo-e, "chalk" → 02 Chalkboard, "8-bit" or "retro game" → 64 Pixel art RPG, "clay" → 62 Claymation, "Lego-like" → 58 Brick toy (never call it Lego on screen), "old movie" → 70 Silent film or 71 Newsreel, "sci-fi screen" → 84 Hologram HUD.
+Ask the user which style they want if they haven't said. If they're unsure, show `npm run list` grouped by family and the pictures in `STYLES.md` (a large file for people to look at: point the user to it, never load it whole; each style has a moving preview in `media/thumbs/` and a 720×900 MP4 in `media/videos/`). Match loosely: "Japanese print" → 33 Ukiyo-e, "chalk" → 02 Chalkboard, "8-bit" or "retro game" → 64 Pixel art RPG, "clay" → 62 Claymation, "Lego-like" → 58 Brick toy (never call it Lego on screen), "old movie" → 70 Silent film or 71 Newsreel, "sci-fi screen" → 84 Hologram HUD.
 
 | Family | Styles (number, slug) |
 |---|---|
@@ -129,8 +129,8 @@ Used by `hk-director`'s code backend when a project picks one of these styles fo
 1. Give it the next free number (90 and up; never reuse a gap) and a slug.
 2. Write it in `src/styles/<family>/`, drawing the same chai story from `src/story.ts`, deterministic and original (section 8).
 3. Add one entry to `src/catalog.ts`, run `npm run check`, then `npm run render -- <n> --frames` and look at every frame.
-4. Render the preview into `media/videos/` and an animated thumb into `media/thumbs/`, and add the row to the table in section 1 and to `README.md`.
-5. Credit the idea's source (name and URL) in `README.md` → Credits. Code is always written here, never copied from a non-MIT source.
+4. Render the preview into `media/videos/` and an animated thumb into `media/thumbs/`, add the row to the table in section 1 and run `npm run stylebook`.
+5. Credit the idea's source (name and URL) in `README.md` → Reference repos, and in the same table of `scripts/stylebook.mjs`. Code is always written here, never copied from a non-MIT source.
 
 ## 8. Content rules (always)
 - **No real brands, logos, products, people, channel names or TV networks**, and no trademarked names on screen. "Brick toy" is a generic toy brick, never a named brand.
@@ -152,3 +152,19 @@ Used by `hk-director`'s code backend when a project picks one of these styles fo
 | `scripts/render.mjs` | `npm run list` / `npm run render` |
 | `scripts/new-project.mjs` | `npm run new -- <folder>` copies the code to a fresh project |
 | `media/videos/`, `media/thumbs/` | A 720×900 MP4 and an animated WebP of every style |
+
+## 9. The C++ shelf (`cpp-<number>`)
+630 six-second 3D scenes in C++ (light, optics, painting, print, textile, puppetry…), kept in `<skill>/cpp`. They are not Remotion components: a scene is rendered to a silent clip and the clip goes into the edit. Good for an opening, a transition or an atmospheric insert; not for talking characters, captions or charts. Written `cpp-503` everywhere; the commands take the bare number. Run them from `<skill>/cpp`:
+
+| Need | Command |
+|---|---|
+| Find a look (up to three matches) | `python3 scripts/styles.py find "rain soaked neon reflections"` |
+| Read one recipe | `python3 scripts/styles.py show 503` |
+| Which functions to change | `python3 scripts/styles.py code 503` |
+| Editable copy, outside this folder | `python3 scripts/styles.py extract 503 <work folder>/cpp-503` |
+
+1. Search for material, light or movement, not for the plot. Open only the chosen recipe; the still is `library/stills/503.webp`.
+2. Extract into the host project's work folder and follow the `README.md` written there: `bash run.sh --preview <frame>` for one frame, `bash run.sh` for the clip. Never edit `library/`.
+3. The original scene is a sample. Replace its subject with the episode's own, keep the technique, and apply the content rules of section 8.
+4. Output is 1024×576 at 24 fps; a six-second scene took 44–58 s on an M1 Pro. Another size, frame rate or a vertical frame means changing the scene's camera and output in the copy, not cropping or stretching.
+5. `sample` has clips only for 113 and 503. For any other style render the extracted copy to see it move.
