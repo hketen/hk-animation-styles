@@ -7,6 +7,8 @@ The animation style catalog of the hk-* video pipeline. The main 39 styles are d
 ## Use
 
 ```bash
+git clone https://github.com/hketen/hk-animation-styles.git
+cd hk-animation-styles
 npm install          # once, Node 18+
 ```
 
