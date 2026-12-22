@@ -1,16 +1,28 @@
 # hk-animation-styles
 
-The animation style catalog of the hk-* video pipeline. The main 39 styles are drawn in code (SVG or canvas) with [Remotion](https://www.remotion.dev) and redraw the same 5-second story, so styles can be compared side by side: a kettle pours chai into a clay cup and steam rises.
+**One picture book for animation styles made with code.** People keep publishing beautiful code-drawn styles, each in its own repo with its own numbering and its own way to run. Here they are in one table: find a look by its picture, note the number, get the code.
 
-`hk-director` picks a style from here and only that style's code is copied into the video project. Agents follow [SKILL.md](SKILL.md): picking a style (section 1), porting it into another project (section 6), adding a new one (section 7, numbers from 90 up), using a C++ 3D style (section 9).
-
-## Use
+### → [Open the style book](STYLES.md): 878 styles, 20 categories, 6 sources
 
 ```bash
 git clone https://github.com/hketen/hk-animation-styles.git
 cd hk-animation-styles
-npm install          # once, Node 18+
+npm run find -- ink rain     # search by words
+npm run get -- 3021          # get the code of one style, its licence and how to preview it
 ```
+
+`find` and `get` need Node 18+ and Git. Each style then needs what its own project uses (FFmpeg, a headless browser, Python or clang++); `get` tells you.
+
+## What this repo adds
+
+- **One table.** Number, category, picture, name, look and source, the same for every style.
+- **One command.** `get` downloads only the chosen style, at a fixed version, from its original repo.
+- **A selection.** Only styles with working code and a clear licence. Near-duplicates, styles that need an image generator, and styles built on other people's footage or characters are left out.
+- **An agent skill.** Link this folder into `~/.agents/skills` or `~/.claude/skills` and ask: *"Find me three styles for a rainy night story and make a 5-second film in the one I pick."* The rules are in [SKILL.md](SKILL.md).
+
+## The 39 Remotion styles in this repo
+
+Numbers 01–89 are Remotion components that live here (`npm install` once). Each redraws the same 5-second story, so they can be compared side by side.
 
 | What | Command | Result |
 |---|---|---|
@@ -21,16 +33,7 @@ npm install          # once, Node 18+
 | Every style | `npm run render -- all` | 39 previews |
 | Edit live in your browser | `npm run studio` | opens Remotion Studio |
 
-A style can be named by number (`33`), slug (`ukiyo-e`) or part of it (`stained`). To make it available as a skill, link this folder into `~/.agents/skills` and `~/.claude/skills`.
-
-## Styles
-
-**[STYLES.md](STYLES.md)** is the style book: every number and name with its picture.
-
-- **39 Remotion styles** (`33`): the chosen style's code is copied into the video project.
-- **630 C++ 3D styles** (`cpp-503`): six-second 3D scenes in `cpp/`, rendered to a clip and placed in the edit. They need Bash, Python 3, clang++ and FFmpeg; `SKILL.md` section 9 has the commands.
-
-## Honest limits
+### Limits of the 39 Remotion styles
 - **Everything is drawn in code.** Claymation, Brick toy, Glass product, Low-poly island and Lidar survey only *imitate* 3D or real materials, using a small 3D renderer written from scratch. There's no real clay, plastic or glass, and no 3D software.
 - **The 3D-look styles render slightly softer** than the others at full size, because they're drawn on a smaller canvas and enlarged. You can ask the agent to render them sharper; it takes about twice as long.
 - **It's one short scene, not a whole film.** Each style is built for a 5-second shot with one action. Longer stories work, but they need new beats, which takes more back and forth.
@@ -38,9 +41,19 @@ A style can be named by number (`33`), slug (`ukiyo-e`) or part of it (`stained`
 - **New objects take a few rounds.** The agent has to redraw your object in each style's look. Simple, clear shapes (a pot, a jar, a can, a plant) work best.
 - **Style names describe a technique, not a brand.** "Brick toy" is a generic toy brick, and "Pixel art RPG" is an original scene, not a copy of any game.
 
+## Suggest a style
+
+Know a repo with code-drawn styles? [Open an issue](https://github.com/hketen/hk-animation-styles/issues) with the link. It needs a permissive licence, working code and a picture.
+
 ## Reference repos
 
-- [deenukhan/animation-styles](https://github.com/deenukhan/animation-styles): Remotion styles 01–89 and the render scripts. MIT, © 2026 Deenu Khan ([LICENSE](LICENSE)). It took its list of style names from lemo-opuscar, mg-styles-15, awesome-claude-5-5-videos and [Animaker](https://www.animaker.com/blog/types-of-animations/).
-- [petergpt/cpp-3d-styles](https://github.com/petergpt/cpp-3d-styles): everything in `cpp/`. MIT, © 2026 petergpt and contributors ([cpp/LICENSE](cpp/LICENSE)).
+All credit for the styles goes to these projects:
 
-Both licence files stay with the code they cover. Remotion and the Google Fonts used by some styles keep their own licences (Remotion is free for individuals and teams of up to 3).
+- [deenukhan/animation-styles](https://github.com/deenukhan/animation-styles): the 39 Remotion styles. MIT, © 2026 Deenu Khan ([LICENSE](LICENSE)).
+- [petergpt/cpp-3d-styles](https://github.com/petergpt/cpp-3d-styles): 630 C++ 3D styles. MIT, © 2026 petergpt and contributors ([cpp/LICENSE](cpp/LICENSE)).
+- [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video): 109 explainer styles. MIT, © 2026 Crazy Mei ([licence](sources/licences/explainer-video.txt)).
+- [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar): 84 film styles. © 2026 SecondFirst Pty Ltd, trading as LemoLab: code MIT, pictures CC BY 4.0, guides CC BY-NC 4.0 with a permission for your own films ([licence](sources/licences/lemo-opuscar.txt)). Its guides are not copied here.
+- [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills): 15 styles. MIT, © 2026 Artem Novitckii ([licence](sources/licences/claude-animation-skills.txt)).
+- [xikhar/papercraft](https://github.com/xikhar/papercraft): the papercraft world. MIT, © 2026 Shikhar ([licence](sources/licences/papercraft.txt)).
+
+Remotion and the Google Fonts used by some styles keep their own licences (Remotion is free for individuals and teams of up to 3). This project is not affiliated with any of the above, nor with any channel, game or studio a style may remind you of.

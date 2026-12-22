@@ -2,7 +2,7 @@
   "name": "hk-animation-styles",
   "version": "1.0.0",
   "private": true,
-  "description": "39 animation styles drawn in code with Remotion. One 5-second story (a kettle pours chai into a clay cup) in every style, ready to retell with your own story.",
+  "description": "Style book of 878 animation styles made with code, from six open-source projects: one table, one command to get the code.",
   "license": "MIT",
   "scripts": {
     "studio": "remotion studio src/index.ts",
@@ -10,6 +10,8 @@
     "render": "node scripts/render.mjs",
     "new": "node scripts/new-project.mjs",
     "stylebook": "node scripts/stylebook.mjs",
+    "find": "node scripts/find.mjs find",
+    "get": "node scripts/find.mjs get",
     "check": "tsc --noEmit"
   },
   "dependencies": {

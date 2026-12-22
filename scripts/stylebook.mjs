@@ -1,82 +1,65 @@
 #!/usr/bin/env node
-// Writes STYLES.md, the picture index of every style, from src/catalog.ts and cpp/library/recipes. Run: npm run stylebook
-// Pictures are same-size copies in media/stylebook/, made with ffmpeg when missing (delete one to remake it).
+// Writes STYLES.md, one table with every style, from scripts/library.mjs.
+//   npm run stylebook                            write the table (pictures of local styles are made with ffmpeg when missing)
+//   npm run stylebook -- 3023 <image or video>   set the picture of one style, then write the table
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const read = (p) => readFileSync(path.join(root, p), "utf8");
-const esc = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll("|", "\\|");
-
-const remotion = [...read("src/catalog.ts").matchAll(/^\s*s\("(\d\d)", "([a-z0-9-]+)", "([^"]+)", "([^"]+)", "([^"]+)"/gm)].map(([, nn, slug, name, family, look]) => {
-  const file = `${nn}_${slug.replaceAll("-", "_")}`;
-  return { label: nn, name, family, look, href: `media/videos/${file}.mp4`, seek: ["-ss", "2.5"] };
-});
-const cpp = readdirSync(path.join(root, "cpp/library/recipes"))
-  .map((f) => JSON.parse(read(`cpp/library/recipes/${f}`)))
-  .sort((a, b) => a.number - b.number)
-  .map((r) => {
-    return { label: `cpp-${r.number}`, name: r.style, family: r.recipe.family, look: r.recipe.signature, href: `cpp/library/stills/${r.number}.webp`, seek: [] };
-  });
+import { CATEGORIES, picture, root, sources, styles } from "./library.mjs";
 
 // Every picture is 240×135, portrait ones over a blurred copy of themselves, so all rows look the same in any viewer
-mkdirSync(path.join(root, "media/stylebook"), { recursive: true });
-for (const s of [...remotion, ...cpp]) {
-  s.img = `media/stylebook/${s.label}.jpg`;
-  if (existsSync(path.join(root, s.img))) continue;
+const makePicture = (s, input, seek = []) => {
   const fit = "split[a][b];[a]scale=240:135:force_original_aspect_ratio=increase,crop=240:135,gblur=sigma=11[bg];[b]scale=240:135:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2";
-  execFileSync("ffmpeg", ["-v", "error", ...s.seek, "-i", path.join(root, s.href), "-vf", fit, "-frames:v", "1", "-q:v", "3", path.join(root, s.img)]);
+  execFileSync("ffmpeg", ["-y", "-v", "error", ...seek, "-i", input, "-vf", fit, "-frames:v", "1", "-q:v", "3", path.join(root, picture(s))]);
+};
+mkdirSync(path.join(root, "media/stylebook"), { recursive: true });
+const [no, input] = process.argv.slice(2);
+if (no) {
+  const s = styles.find((x) => x.no === no);
+  if (!s || !input) throw new Error("usage: npm run stylebook -- <number> <image or video>");
+  makePicture(s, path.resolve(process.env.INIT_CWD ?? ".", input));
+}
+for (const s of styles) {
+  if (existsSync(path.join(root, picture(s)))) continue;
+  if (s.href.startsWith("http")) throw new Error(`${s.no} ${s.name} has no picture: npm run stylebook -- ${s.no} <image or video>`);
+  makePicture(s, path.join(root, s.href), s.href.endsWith(".mp4") ? ["-ss", "2.5"] : []);
 }
 
-// Markdown has no column widths: non-breaking spaces in the header hold them, so every table lines up
+const esc = (t) => t.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll("|", "\\|");
+const slug = (c) => c.toLowerCase().replaceAll(" ", "-");
+const count = (f) => styles.filter(f).length;
+let last;
+const rows = styles.map((s) => {
+  const anchor = s.category === last ? "" : `<a id="${slug(s.category)}"></a>`;
+  last = s.category;
+  return `| ${anchor}**${s.no}** | ${s.category} | [![${s.no}](${picture(s)})](${s.href}) | **${esc(s.name)}** | ${esc(s.look)} | [${s.source}](${sources[s.source].repo}) |`;
+});
+// Markdown has no column widths: non-breaking spaces in the header keep the picture and the name readable
 const wide = (title, n) => title + "&nbsp;".repeat(n);
-const HEAD = `| ${wide("No", 11)} | ${wide("Picture", 48)} | ${wide("Name", 50)} | Look |`;
-const table = (list) =>
-  [HEAD, "|:---|:---|:---|:---|", ...list.map((s) => `| **${s.label}** | [![${s.label}](${s.img})](${s.href}) | **${esc(s.name)}** | ${esc(s.look)} |`)].join("\n");
-const anchor = (h) => h.toLowerCase().replace(/[^a-z0-9 -]/g, "").replaceAll(" ", "-");
-const shelf = (list, prefix) => {
-  const groups = Map.groupBy(list, (s) => s.family);
-  const title = (f) => `${prefix}${f}`;
-  return {
-    index: ["| Group | Styles |", "|:---|---:|", ...[...groups].map(([f, l]) => `| [${f}](#${anchor(title(f))}) | ${l.length} |`)].join("\n"),
-    body: [...groups].map(([f, l]) => `### ${title(f)}\n\n${table(l)}`).join("\n\n"),
-  };
-};
-const a = shelf(remotion, "");
-const b = shelf(cpp, "C++: ");
 
 writeFileSync(
   path.join(root, "STYLES.md"),
   `# Style book
 
-Every style by number, picture and name. Generated by \`npm run stylebook\`; do not edit by hand.
+${styles.length} animation styles you can make with code, in one table. Find a look by its picture, note its number, then run \`npm run get -- <number>\`.
 
-## Remotion styles (${remotion.length})
+Jump to: ${CATEGORIES.map((c) => `[${c}](#${slug(c)}) (${count((s) => s.category === c)})`).join(" · ")}
 
-Written as the bare number: \`33\`. The code is copied into the video project. Click a picture for the 5-second preview.
-
-${a.index}
-
-## C++ 3D styles (${cpp.length})
-
-Written with \`cpp-\`: \`cpp-503\`. Six-second 3D scenes, rendered to a clip. Click a picture for the large still.
-
-${b.index}
-
----
-
-${a.body}
-
-${b.body}
+| No | Category | ${wide("Picture", 48)} | ${wide("Name", 34)} | Look | Ref |
+|:---|:---|:---|:---|:---|:---|
+${rows.join("\n")}
 
 ## Reference repos
 
-| Repo | What comes from it | Licence |
-|---|---|---|
-| [deenukhan/animation-styles](https://github.com/deenukhan/animation-styles) | Remotion styles 01–89 and the render scripts | MIT, © 2026 Deenu Khan: [LICENSE](LICENSE) |
-| [petergpt/cpp-3d-styles](https://github.com/petergpt/cpp-3d-styles) | \`cpp/\`: the C++ styles, their stills, recipes and lookup script (commit 21d98c1) | MIT, © 2026 petergpt and contributors: [cpp/LICENSE](cpp/LICENSE) |
+The styles belong to these projects. **Ref** names the one each style comes from; its licence applies to that style.
+
+| Ref | Styles | Where the code is | Licence |
+|:---|---:|:---|:---|
+${Object.entries(sources).map(([id, s]) => `| [${id}](${s.repo}) | ${count((x) => x.source === id)} | ${s.kind} | ${s.licence} |`).join("\n")}
+
+Pictures are small copies of each project's own stills or previews, resized to one size. Lemo-Opuscar pictures: "Lemo-Opuscar by Lemomo (LemoLab)", [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), resized; Memphis diorama by EianLu and Crayon world in 3D by 2nd1st, in Lemo-Opuscar. The categories are ours, and so are the names and looks of the styles that \`npm run get\` downloads. No project listed here is affiliated with this one, or with any channel, game or studio its style may remind you of.
+
+Generated by \`npm run stylebook\`; do not edit by hand.
 `,
 );
-console.log(`STYLES.md: ${remotion.length} Remotion + ${cpp.length} C++ styles`);
+console.log(`STYLES.md: ${styles.length} styles from ${Object.keys(sources).length} repos`);

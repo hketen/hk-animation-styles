@@ -1,0 +1,76 @@
+{
+  "animation-styles": {
+    "repo": "https://github.com/deenukhan/animation-styles",
+    "kind": "In this repo (`src/styles`)",
+    "licence": "MIT, © 2026 Deenu Khan ([LICENSE](LICENSE))"
+  },
+  "cpp-3d-styles": {
+    "repo": "https://github.com/petergpt/cpp-3d-styles",
+    "commit": "21d98c164488e72c8a36d21b4824247d39ea9118",
+    "kind": "In this repo (`cpp/`)",
+    "licence": "MIT, © 2026 petergpt and contributors ([cpp/LICENSE](cpp/LICENSE))"
+  },
+  "explainer-video": {
+    "repo": "https://github.com/doorlessai/explainer-video",
+    "commit": "54a75ec737d3f184998b5efeff1e823d6253c048",
+    "kind": "Downloaded by `npm run get`",
+    "licence": "MIT, © 2026 Crazy Mei ([text](sources/licences/explainer-video.txt))",
+    "page": "styles/{key}/STYLE.md",
+    "paths": [
+      "styles/{key}",
+      "core/runtime",
+      "core/render"
+    ],
+    "use": [
+      "Read styles/{key}/STYLE.md, then styles/{key}/demo/index.html (canvas or three.js, a pure function of time).",
+      "Preview: npm install && node core/render/render-video.mjs {key} --duration 5 --out preview.mp4 (add --aspect 9:16 for vertical)."
+    ]
+  },
+  "lemo-opuscar": {
+    "repo": "https://github.com/lemomo-ai/lemo-opuscar",
+    "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+    "kind": "Downloaded by `npm run get`",
+    "licence": "© 2026 SecondFirst Pty Ltd, trading as LemoLab. Code MIT; pictures CC BY 4.0; style guides (`*.md`) CC BY-NC 4.0, with a permission to use them for your own films, commercial ones included ([text](sources/licences/lemo-opuscar.txt))",
+    "page": "styles/{key}/STYLE.md",
+    "paths": [
+      "styles/{key}",
+      "core",
+      "tools",
+      "plugin",
+      "LICENSES"
+    ],
+    "use": [
+      "Read LICENSE, DIRECTOR.md, TECHNIQUE.md and styles/{key}/STYLE.md. The guides may be used for your own films; do not republish them.",
+      "Preview: npm install && sh styles/{key}/demo/tools/fonts.sh (when that file exists) && node core/render/still.mjs styles/{key}/demo 10 --out stills. If a demo needs more (events, data), styles/{key}/demo/build.sh shows the steps."
+    ]
+  },
+  "claude-animation-skills": {
+    "repo": "https://github.com/artemnovitckii/claude-animation-skills",
+    "commit": "e225238a715e5533c0c8f1579eb159a2b849760a",
+    "kind": "Downloaded by `npm run get`",
+    "licence": "MIT, © 2026 Artem Novitckii ([text](sources/licences/claude-animation-skills.txt))",
+    "page": "skills/{key}/SKILL.md",
+    "paths": [
+      "skills/{key}",
+      "kit"
+    ],
+    "use": [
+      "Read skills/{key}/SKILL.md: it holds the spec, the steps and how to build another scene.",
+      "Set up once: bash kit/setup.sh (installs packages and a browser). Preview: write a spec.json ({} uses the defaults) and run python3 skills/{key}/build.py spec.json --snap 2.0; the 3D cartoon and the stick-figure world have their own engine/ instead."
+    ]
+  },
+  "papercraft": {
+    "repo": "https://github.com/xikhar/papercraft",
+    "commit": "d47993ebd53cb26e9ea9ad8af4a145ef8bfe033b",
+    "kind": "Downloaded by `npm run get`",
+    "licence": "MIT, © 2026 Shikhar ([text](sources/licences/papercraft.txt))",
+    "page": "skills/{key}/SKILL.md",
+    "paths": [
+      "skills/{key}"
+    ],
+    "use": [
+      "Read skills/{key}/SKILL.md. Start a project: copy skills/{key}/assets/templates/popup-3d to it, then copy skills/{key}/assets/lib and skills/{key}/assets/examples into it.",
+      "Preview: python3 skills/{key}/scripts/capture.py <project> --out frames (needs pip install playwright numpy pillow; its header lists sizes and video)."
+    ]
+  }
+}

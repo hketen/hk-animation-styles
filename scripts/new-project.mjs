@@ -15,6 +15,6 @@ const base = process.env.INIT_CWD ?? process.cwd();
 const target = path.resolve(base, dest.replace(/^~(?=$|\/|\\)/, process.env.HOME ?? process.env.USERPROFILE ?? "~"));
 if (existsSync(target) && readdirSync(target).length) { console.error(`${target} already exists and isn't empty.`); process.exit(2); }
 
-const skip = new Set(["node_modules", "out", "media", ".git", "SKILL.md", "STYLES.md", "cpp"]);
+const skip = new Set(["node_modules", "out", "media", ".git", "SKILL.md", "STYLES.md", "cpp", "sources"]);
 cpSync(root, target, { recursive: true, filter: (src) => !skip.has(path.relative(root, src).split(path.sep)[0]) });
 console.log(`Copied the project to ${target}\nNext:\n  cd "${target}"\n  npm install\n  npm run list`);
