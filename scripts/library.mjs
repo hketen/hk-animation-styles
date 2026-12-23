@@ -31,8 +31,8 @@ const CPP = {
 export const sources = JSON.parse(read("sources/sources.json"));
 const fill = (s, key) => s.replaceAll("{key}", key);
 
-const remotion = [...read("src/catalog.ts").matchAll(/^\s*s\("(\d\d)", "([a-z0-9-]+)", "([^"]+)", "[^"]+", "([^"]+)"/gm)].map(([, no, slug, name, look]) => ({
-  no, name, look, category: remotionCategory[no], source: "animation-styles", key: `${no}-${slug}`, href: `media/videos/${no}_${slug.replaceAll("-", "_")}.mp4`,
+const remotion = [...read("src/catalog.ts").matchAll(/^\s*s\("(\d\d)", "([a-z0-9-]+)", "([^"]+)", "[^"]+", "([^"]+)", "[^"]*", "([^"]+)", (.+)\),?$/gm)].map(([, no, slug, name, look, file, component]) => ({
+  no, name, look, file: `src/styles/${file}`, component, category: remotionCategory[no], source: "animation-styles", key: `${no}-${slug}`, href: `media/videos/${no}_${slug.replaceAll("-", "_")}.mp4`,
 }));
 const cpp = readdirSync(path.join(root, "cpp/library/recipes")).map((f) => {
   const r = JSON.parse(read(`cpp/library/recipes/${f}`));

@@ -24,6 +24,10 @@
     "use": [
       "Read styles/{key}/STYLE.md, then styles/{key}/demo/index.html (canvas or three.js, a pure function of time).",
       "Preview: npm install && node core/render/render-video.mjs {key} --duration 5 --out preview.mp4 (add --aspect 9:16 for vertical)."
+    ],
+    "files": [
+      "package.json",
+      "package-lock.json"
     ]
   },
   "lemo-opuscar": {
@@ -40,8 +44,15 @@
       "LICENSES"
     ],
     "use": [
-      "Read LICENSE, DIRECTOR.md, TECHNIQUE.md and styles/{key}/STYLE.md. The guides may be used for your own films; do not republish them.",
-      "Preview: npm install && sh styles/{key}/demo/tools/fonts.sh (when that file exists) && node core/render/still.mjs styles/{key}/demo 10 --out stills. If a demo needs more (events, data), styles/{key}/demo/build.sh shows the steps."
+      "Read the licence, DIRECTOR.md, TECHNIQUE.md and styles/{key}/STYLE.md. The guides may be used for your own films; do not republish them.",
+      "Preview: npm install && node node_modules/playwright-core/cli.js install chromium-headless-shell && sh styles/{key}/demo/tools/fonts.sh (when that file exists) && node core/render/still.mjs styles/{key}/demo 10 --out stills. If a demo needs more (events, data), styles/{key}/demo/build.sh shows the steps."
+    ],
+    "files": [
+      "package.json",
+      "package-lock.json",
+      "requirements.txt",
+      "DIRECTOR.md",
+      "TECHNIQUE.md"
     ]
   },
   "claude-animation-skills": {
@@ -56,7 +67,7 @@
     ],
     "use": [
       "Read skills/{key}/SKILL.md: it holds the spec, the steps and how to build another scene.",
-      "Set up once: bash kit/setup.sh (installs packages and a browser). Preview: write a spec.json ({} uses the defaults) and run python3 skills/{key}/build.py spec.json --snap 2.0; the 3D cartoon and the stick-figure world have their own engine/ instead."
+      "First, in every terminal: export PLAYWRIGHT_BROWSERS_PATH=\"$PWD/.browsers\". Without it the setup installs an old browser version into the shared Playwright folder and can delete the ones your other projects use. Then set up once: bash kit/setup.sh. Preview: write a spec.json ({} uses the defaults) and run python3 skills/{key}/build.py spec.json --snap 2.0; the 3D cartoon and the stick-figure world have their own engine/ instead."
     ]
   },
   "papercraft": {

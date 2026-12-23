@@ -9,14 +9,17 @@ git clone https://github.com/hketen/hk-animation-styles.git
 cd hk-animation-styles
 npm run find -- ink rain     # search by words
 npm run get -- 3021          # get the code of one style, its licence and how to preview it
+npm run add -- 33,3021 ~/your/project   # copy styles into your own project
 ```
 
-`find` and `get` need Node 18+ and Git. Each style then needs what its own project uses (FFmpeg, a headless browser, Python or clang++); `get` tells you.
+`add` puts the styles in `your/project/hk-styles/`, one folder per source, with their licences and a `README.md` that says how to use each. Adding more later keeps what is there, including your own changes.
+
+`find`, `get` and `add` need Node 18+ and Git. Each style then needs what its own project uses (FFmpeg, a headless browser, Python or clang++); `get` tells you.
 
 ## What this repo adds
 
 - **One table.** Number, category, picture, name, look and source, the same for every style.
-- **One command.** `get` downloads only the chosen style, at a fixed version, from its original repo.
+- **One command.** `get` shows you a style's code and `add` copies it into your project. Only the chosen style is downloaded, at a fixed version, from its original repo.
 - **A selection.** Only styles with working code and a clear licence. Near-duplicates, styles that need an image generator, and styles built on other people's footage or characters are left out.
 - **An agent skill.** Link this folder into `~/.agents/skills` or `~/.claude/skills` and ask: *"Find me three styles for a rainy night story and make a 5-second film in the one I pick."* The rules are in [SKILL.md](SKILL.md).
 

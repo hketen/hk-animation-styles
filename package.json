@@ -12,6 +12,7 @@
     "stylebook": "node scripts/stylebook.mjs",
     "find": "node scripts/find.mjs find",
     "get": "node scripts/find.mjs get",
+    "add": "node scripts/find.mjs add",
     "check": "tsc --noEmit"
   },
   "dependencies": {
