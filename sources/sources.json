@@ -72,5 +72,19 @@
       "Read skills/{key}/SKILL.md. Start a project: copy skills/{key}/assets/templates/popup-3d to it, then copy skills/{key}/assets/lib and skills/{key}/assets/examples into it.",
       "Preview: python3 skills/{key}/scripts/capture.py <project> --out frames (needs pip install playwright numpy pillow; its header lists sizes and video)."
     ]
+  },
+  "html-video": {
+    "repo": "https://github.com/nexu-io/html-video",
+    "commit": "ae9a8cd3a7ec07daaf36d91e5f8ae020f971b631",
+    "kind": "Downloaded by `npm run get`",
+    "licence": "Apache-2.0, © nexu-io; some designs come from huashu-design (MIT, © 2026 alchaincyf) and frontend-slides (MIT, © 2025 Zara Zhang) ([text](sources/licences/html-video.txt))",
+    "page": "templates/{key}/template.html-video.yaml",
+    "paths": [
+      "templates/{key}"
+    ],
+    "use": [
+      "Read templates/{key}/SKILL.md (partly in Chinese) and templates/{key}/source: one self-contained HTML page animated with CSS, or a Remotion component for frame-data-rollup.",
+      "Preview: open templates/{key}/source/index.html in a browser (fonts load from the internet). For video, port the CSS timings to frames, or record it with a headless browser. For frame-data-rollup: npx remotion render templates/{key}/source/entry.ts DataRollup out.mp4 in a Remotion project."
+    ]
   }
 }

@@ -1,6 +1,6 @@
 // Every style of every source in one list: { no, name, category, look, source, key, href }.
 // Numbers: 01–89 Remotion styles of this repo, 1000 + n cpp-3d-styles, 2000s explainer-video, 3000s lemo-opuscar,
-// 4000s claude-animation-skills, 5000s papercraft. Styles kept elsewhere are listed in sources/<source>.tsv.
+// 4000s claude-animation-skills, 5000s papercraft, 6000s html-video. Styles kept elsewhere are listed in sources/<source>.tsv.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

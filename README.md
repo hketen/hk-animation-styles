@@ -2,7 +2,7 @@
 
 **One picture book for animation styles made with code.** People keep publishing beautiful code-drawn styles, each in its own repo with its own numbering and its own way to run. Here they are in one table: find a look by its picture, note the number, get the code.
 
-### → [Open the style book](STYLES.md): 878 styles, 20 categories, 6 sources
+### → [Open the style book](STYLES.md): 889 styles, 20 categories, 7 sources
 
 ```bash
 git clone https://github.com/hketen/hk-animation-styles.git
@@ -55,5 +55,6 @@ All credit for the styles goes to these projects:
 - [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar): 84 film styles. © 2026 SecondFirst Pty Ltd, trading as LemoLab: code MIT, pictures CC BY 4.0, guides CC BY-NC 4.0 with a permission for your own films ([licence](sources/licences/lemo-opuscar.txt)). Its guides are not copied here.
 - [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills): 15 styles. MIT, © 2026 Artem Novitckii ([licence](sources/licences/claude-animation-skills.txt)).
 - [xikhar/papercraft](https://github.com/xikhar/papercraft): the papercraft world. MIT, © 2026 Shikhar ([licence](sources/licences/papercraft.txt)).
+- [nexu-io/html-video](https://github.com/nexu-io/html-video): 11 title, quote and chart styles. Apache-2.0, © nexu-io, with designs from huashu-design and frontend-slides ([licence and attributions](sources/licences/html-video.txt)).
 
 Remotion and the Google Fonts used by some styles keep their own licences (Remotion is free for individuals and teams of up to 3). This project is not affiliated with any of the above, nor with any channel, game or studio a style may remind you of.

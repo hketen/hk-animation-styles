@@ -2,7 +2,7 @@
   "name": "hk-animation-styles",
   "version": "1.0.0",
   "private": true,
-  "description": "Style book of 878 animation styles made with code, from six open-source projects: one table, one command to get the code.",
+  "description": "Style book of 889 animation styles made with code, from seven open-source projects: one table, one command to get the code.",
   "license": "MIT",
   "scripts": {
     "studio": "remotion studio src/index.ts",
